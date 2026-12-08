@@ -170,6 +170,12 @@ def _m4_repository(ctx):
         "__STDC__": "__LINE__",
     }, executable = False)
 
+    # The contents depend only on the attributes and sha256-pinned downloads,
+    # so Bazel 8.3+ may share them across workspaces in the repo contents cache.
+    if hasattr(ctx, "repo_metadata"):
+        return ctx.repo_metadata(reproducible = True)
+    return None
+
 m4_repository = repository_rule(
     implementation = _m4_repository,
     doc = """
