@@ -34,6 +34,7 @@ def _default_toolchain_ext(module_ctx):
         m4_repository = "@" + m4_repo_name,
     )
     return module_ctx.extension_metadata(
+        reproducible = True,
         root_module_direct_deps = ["m4"],
         root_module_direct_dev_deps = [],
     )

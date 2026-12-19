@@ -20,12 +20,15 @@ load("//m4/internal:versions.bzl", "VERSION_URLS")
 load("//m4/rules:m4_repository.bzl", "m4_repository")
 load(":testutil.bzl", "rules_m4_testutil")
 
-def _rules_m4_testutil_ext(_module_ctx):
+def _rules_m4_testutil_ext(module_ctx):
     rules_m4_testutil(name = "rules_m4_testutil")
     for version in VERSION_URLS:
         m4_repository(
             name = "m4_v{}".format(version),
             version = version,
         )
+    return module_ctx.extension_metadata(
+        reproducible = True,
+    )
 
 rules_m4_testutil_ext = module_extension(_rules_m4_testutil_ext)
