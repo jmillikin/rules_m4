@@ -73,6 +73,7 @@ def _m4(ctx):
         env = env,
         mnemonic = "M4",
         progress_message = "Expanding {}".format(ctx.label),
+        exec_group = "m4",
     )
 
     return DefaultInfo(
@@ -149,4 +150,9 @@ These will be added to the command args immediately before the source files.
         ),
     },
     toolchains = [M4_TOOLCHAIN_TYPE],
+    exec_groups = {
+        "m4": exec_group(
+            toolchains = [M4_TOOLCHAIN_TYPE],
+        ),
+    },
 )
