@@ -172,6 +172,7 @@ def _m4_repository(ctx):
 
     if hasattr(ctx, "repo_metadata"):
         return ctx.repo_metadata(reproducible = True)
+    return None
 
 m4_repository = repository_rule(
     implementation = _m4_repository,
