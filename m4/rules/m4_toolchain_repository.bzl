@@ -46,6 +46,9 @@ def _m4_toolchain_repository(ctx):
         m4_repo = repr(ctx.attr.m4_repository),
     ))
 
+    if hasattr(ctx, "repo_metadata"):
+        return ctx.repo_metadata(reproducible = True)
+
 m4_toolchain_repository = repository_rule(
     implementation = _m4_toolchain_repository,
     doc = """
