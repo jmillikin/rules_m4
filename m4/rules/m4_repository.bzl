@@ -161,6 +161,11 @@ def _m4_repository(ctx):
         "#include <sys/signal.h>": "#include <signal.h>",
     }, executable = False)
 
+    # A pure function returns a value; this signal handler returns void.
+    ctx.template("src/m4.c", "src/m4.c", substitutions = {
+        "static void M4_GNUC_PURE\nfault_handler": "static void\nfault_handler",
+    }, executable = False)
+
     # M4 assumes __STDC__ means "compiler supports ISO C", but MSVC
     # uses it to mean "does not have Microsoft extensions enabled".
     #
